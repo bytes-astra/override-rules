@@ -1,5 +1,29 @@
 # Changelog
 
+## [2.10.4](https://github.com/bytes-astra/override-rules/compare/local-v2.10.3...local-v2.10.4) (2026-12-02)
+
+
+### Bug Fixes
+
+- Fix url for AI Services ([875384d](https://github.com/bytes-astra/override-rules/commit/875384d7b5ebe29daccd5648239da740debc2d58))
+
+
+### Chores
+
+- Update dependencies ([15e2dd0](https://github.com/bytes-astra/override-rules/commit/15e2dd0f00b94f1a4fa75b93e7fe8bb6553b4f09))
+
+
+### Documentation
+
+- Update docs for `udp` argument ([665df20](https://github.com/bytes-astra/override-rules/commit/665df207d41e1239260b81e256aab99ef837c510))
+- Refactor some obsolete descriptions ([cde48e2](https://github.com/bytes-astra/override-rules/commit/cde48e21a06f04949711dc164c011c1b04ec6511))
+- Update readme ([0f20aaf](https://github.com/bytes-astra/override-rules/commit/0f20aaf35b0b14dc946febe3a215c1e267e5b9c0))
+
+
+### Features
+
+- Add new domain list for AI Services ([cc7bb91](https://github.com/bytes-astra/override-rules/commit/cc7bb914e96e9993b76790a23dde1846540a0653))
+- Support overwriting `udp` attribute ([04e54dd](https://github.com/bytes-astra/override-rules/commit/04e54dd9123a77e863b0eea3f437ee6b786a181d))
 ## [2.10.3](https://github.com/bytes-astra/override-rules/compare/local-v2.10.2...local-v2.10.3) (2026-11-25)
 
 
