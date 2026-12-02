@@ -68,6 +68,7 @@
 * `regex=true`（节点由内核按正则筛选，`include-all` 模式）
 * `grouptype=1`（地区代理组为 url-test 自动测速）
 * `fakeip=true`（DNS 使用 fake-ip 模式）
+* `udp=1`（节点 UDP 属性保持原样，不覆写）
 * 其余参数（`ipv6` / `full` / `keepalive` / `quic` / `tun`）均为 `false`，`threshold=2`
 
 地区组覆盖 [src/catalog/countries.ts](src/catalog/countries.ts) 声明的全部 22 个地区；需要不同参数组合时，请在 fork 内修改 [scripts/static-override-rules-extractor.ts](scripts/static-override-rules-extractor.ts) 中的 `SCRIPT_ARGS` 后重新生成，或直接使用上游的 JS 动态覆写脚本传参。
