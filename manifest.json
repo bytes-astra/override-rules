@@ -1,0 +1,12 @@
+{
+  "tag": "v2.10.4",
+  "commit": "6cff7555286428c3fb3a81ec83317e5691fb51ea",
+  "releasedAt": "2026-12-02T12:02:02Z",
+  "fileCount": 1,
+  "files": [
+    {
+      "path": "override-rules.js",
+      "sha256": "dd7706efae968012e76c45c81eafef6fe07944c098ca2e26fb66a9aea90ca284"
+    }
+  ]
+}
