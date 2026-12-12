@@ -4,7 +4,7 @@
 
 import { countryGroupName, PROXY_GROUPS } from "../data/group-names";
 import { buildList } from "../utils/common";
-import { buildNodeExcludeFilter } from "../utils/regex";
+import { buildLandingTailscaleExcludeFilter } from "../utils/regex";
 import type {
 	BaseLists,
 	BuildBaseListsInput,
@@ -29,7 +29,7 @@ function buildFlattenedNodeSource(
 	if (nodes.length === 0) return null;
 
 	if (regexFilter) {
-		const excludeFilter = buildNodeExcludeFilter([...landingNodes, ...tailscaleNodes]);
+		const excludeFilter = buildLandingTailscaleExcludeFilter(landingNodes, tailscaleNodes);
 		return {
 			"include-all": true,
 			...(excludeFilter ? { "exclude-filter": excludeFilter } : {}),

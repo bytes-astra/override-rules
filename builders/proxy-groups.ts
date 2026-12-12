@@ -20,7 +20,11 @@ import {
 	urlTestGroup,
 } from "../templates/proxy-group";
 import { isNotNull } from "../utils/common";
-import { buildNodeExcludeFilter, combineExcludeFilters } from "../utils/regex";
+import {
+	buildLandingTailscaleExcludeFilter,
+	buildNodeExcludeFilter,
+	combineExcludeFilters,
+} from "../utils/regex";
 import type { GroupBuildContext, ProxyGroup } from "../types/proxy";
 
 /**
@@ -97,10 +101,10 @@ function buildRegionGroups(ctx: GroupBuildContext): Array<ProxyGroup | null> {
 	const tailscaleExcludeFilter = buildNodeExcludeFilter(nodes.tailscaleNodes);
 	// 落地节点不参与低倍率分类（见 analyzeNodes），regex 模式靠 include-all 动态取节点时
 	// 必须显式排除，否则「香港 落地 0.5x」这类落地节点会混进低倍率组。
-	const lowCostExcludeFilter = buildNodeExcludeFilter([
-		...nodes.landingNodes,
-		...nodes.tailscaleNodes,
-	]);
+	const lowCostExcludeFilter = buildLandingTailscaleExcludeFilter(
+		nodes.landingNodes,
+		nodes.tailscaleNodes
+	);
 
 	const lowCostGroup = hasLowCost
 		? buildGroupByType({

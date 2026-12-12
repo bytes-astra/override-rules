@@ -38,6 +38,18 @@ export function buildNodeExcludeFilter(nodes: ProxyNode[]): string | undefined {
 }
 
 /**
+ * 构造「落地节点 + Tailscale 节点」的 `exclude-filter`。
+ * `include-all` 动态取节点时必须显式排除这两类：落地节点不参与低倍率等分类
+ * （见 `analyzeNodes`），Tailscale 节点混入通用选择列表会形成链式代理循环。
+ */
+export function buildLandingTailscaleExcludeFilter(
+	landingNodes: ProxyNode[],
+	tailscaleNodes: ProxyNode[]
+): string | undefined {
+	return buildNodeExcludeFilter([...landingNodes, ...tailscaleNodes]);
+}
+
+/**
  * 合并两段 `exclude-filter`。
  * @param base - 已有过滤规则（如地区误匹配正则）
  * @param extra - 追加的过滤规则
