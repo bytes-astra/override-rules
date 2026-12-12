@@ -35,7 +35,7 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
 import { countriesMeta } from "../data/countries";
-import { PROXY_GROUPS } from "../data/group-names";
+import { NODE_SUFFIX, PROXY_GROUPS } from "../data/group-names";
 import type { ClashConfig } from "../types/clash";
 import type { ProxyNode } from "../types/proxy";
 
@@ -59,6 +59,15 @@ const SCRIPT_ARGS = {
 };
 
 type JsonValue = string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
+
+/**
+ * 将 `ClashConfig` 的成员换型为 JSON 结构：这些字段全部来自 YAML/JSON 配置，天然 JSON
+ * 兼容，但 `RuleProvider` / `ProxyGroup` 等 interface 没有隐式索引签名，无法直接赋给
+ * `JsonValue`。集中在这里换型一次，调用处不再散落 `as unknown as` 双重断言。
+ */
+function asJsonValue<T extends JsonValue = JsonValue>(value: unknown): T {
+	return value as T;
+}
 
 interface ExtractOptions {
 	/** 节点夹具路径（含 proxies 数组的 JSON）；缺省时使用全地区节点集。 */
@@ -271,9 +280,9 @@ function reorderGroups(groups: JsonValue[]): JsonValue[] {
 /** 组装完整的覆写脚本文本。 */
 function buildScript(config: ClashConfig, groupType: string, groups: JsonValue[]): string {
 	const providers = reorderProviders(
-		(config["rule-providers"] ?? {}) as unknown as Record<string, JsonValue>
+		asJsonValue<Record<string, JsonValue>>(config["rule-providers"] ?? {})
 	);
-	const rules = (config.rules ?? []) as unknown as JsonValue;
+	const rules = asJsonValue(config.rules ?? []);
 
 	const header = [
 		"/**",
@@ -306,7 +315,7 @@ export function main(): void {
 
 	const options = parseOptions(process.argv.slice(2));
 	const config = runConvert(loadInputConfig(options.input), options.groupType);
-	const orderedGroups = reorderGroups((config["proxy-groups"] ?? []) as unknown as JsonValue[]);
+	const orderedGroups = reorderGroups(asJsonValue<JsonValue[]>(config["proxy-groups"] ?? []));
 	const script = buildScript(config, options.groupType, orderedGroups);
 
 	const outFile = path.resolve(options.out);
@@ -317,7 +326,7 @@ export function main(): void {
 	const rules = config.rules ?? [];
 	const regionGroups = groups
 		.map((group) => group.name)
-		.filter((name) => name.endsWith("节点") && name !== "低倍率节点");
+		.filter((name) => name.endsWith(NODE_SUFFIX) && name !== PROXY_GROUPS.LOW_COST);
 	const presentNames = new Set(
 		orderedGroups.map((group) => groupName(group)).filter((name) => name !== undefined)
 	);
