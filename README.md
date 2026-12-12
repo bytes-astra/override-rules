@@ -16,7 +16,7 @@
 * 节点筛选由 Mihomo 内核按地区正则在运行时完成（`include-all` + `filter`），不依赖具体节点名，任意订阅可用。
 * 「选择代理」「自动选择」「手动选择」「故障转移」四个常用分组前置，其余分组保持原有相对顺序。
 
-> 上游原版（JS 动态覆写 + 192 个 YAML 组合）请访问 [powerfullz/override-rules](https://github.com/powerfullz/override-rules)。
+> 上游原版（JS 动态覆写 + 768 个 YAML 组合）请访问 [powerfullz/override-rules](https://github.com/powerfullz/override-rules)。
 
 ### 使用方法
 

@@ -164,7 +164,7 @@ npm test
 npm run artifacts
 ```
 
-**重要**：本项目已经配置了 GitHub Actions 来自动处理构建和发布，所有的产物（包括 `.js` 脚本和 `.yaml` 配置文件）会被自动构建并部署到 `dist` 分支。因此，**请勿直接将本地生成的产物推送到主分支**。
+**重要**：本项目已经配置了 GitHub Actions 来自动处理构建和发布，发布产物（静态覆写脚本 `override-rules.js` 与 `manifest.json`）会被自动构建并部署到 `dist` 分支。因此，**请勿直接将本地生成的产物推送到主分支**。
 
 请按照以下步骤发布并使用你的定制版本：
 
@@ -175,15 +175,15 @@ npm run artifacts
    npm version 2.10.2
    ```
    > **注意**：由于 `package.json` 中配置了相关的生命周期钩子，上述命令会自动运行代码测试、更新版本号、生成更新日志（CHANGELOG），并将带有标签的提交推送至远程仓库以触发 CI 工作流。版本规则详见 [`AGENTS.md` 第 11 节](../AGENTS.md#11-发布流程仅限授权者)。
-4. **等待自动构建**：回到 GitHub 仓库的 Actions 页面，等待名为 "Release Artifacts" 的工作流执行完毕。该工作流会自动将编译压缩后的最终产物推送到 `dist` 分支。
+4. **等待自动构建**：回到 GitHub 仓库的 Actions 页面，等待名为 "Release Artifacts" 的工作流执行完毕。该工作流会自动将静态覆写脚本 `override-rules.js` 推送到 `dist` 分支。
 5. **获取并使用定制脚本**：构建成功后，你可以通过 jsDelivr 引用指向 `dist` 分支的覆写脚本。例如，在 Substore 中配置如下链接（注意将“你的用户名”替换为实际的 GitHub 用户名）。
 
 ```text
-https://cdn.jsdelivr.net/gh/你的用户名/override-rules@dist/convert.min.js
+https://cdn.jsdelivr.net/gh/你的用户名/override-rules@dist/override-rules.js
 ```
 
 若不能接受 JSDelivr 的缓存和更新延迟，则直接使用 Github Raw 链接：
 
 ```text
-https://raw.githubusercontent.com/你的用户名/override-rules/refs/heads/dist/convert.min.js
+https://raw.githubusercontent.com/你的用户名/override-rules/refs/heads/dist/override-rules.js
 ```

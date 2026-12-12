@@ -119,7 +119,7 @@ $arguments
 | `npm run generate` | 生成静态 YAML | **依赖 `convert.js`**；`LIMIT_COMBOS=10 npm run generate` 可限制数量 |
 | `npm run extract` | 生成静态覆写脚本 | **依赖 `convert.js`**；以固定参数提取 `override-rules.js` |
 | `npm run artifacts` | `build` + `extract` | 本地全量产物生成，**不运行测试或 lint** |
-| `npm version patch\|minor\|major` | 发布新版本 | 仅授权者可执行，详见第 11 节 |
+| `npm version 2.10.2` | 发布新版本 | 仅授权者可执行；须用显式版本号，不用 `patch`/`minor`/`major`，详见第 11 节 |
 
 > 注意：`npm run generate` 不会自动构建。若 `convert.js` 不存在或未更新，请先运行 `npm run build`（或直接运行 `npm run artifacts`）。
 
@@ -161,7 +161,7 @@ $arguments
    npm run artifacts
    ```
 
-   确认命令无报错，且 `yamls/` 能正常生成。产物仅用于本地验证，**不要提交**。
+   确认命令无报错。如需验证 `yamls/` 能正常生成，再运行 `npm run generate`（依赖上一步产出的 `convert.js`）。产物仅用于本地验证，**不要提交**。
 
 7. 按第 10 节整理提交并创建 PR。
 
