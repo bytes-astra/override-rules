@@ -277,26 +277,20 @@ function reorderGroups(groups: JsonValue[]): JsonValue[] {
 	return [...front, ...groups.filter((group) => !taken.has(group))];
 }
 
-/** 组装完整的覆写脚本文本。 */
-function buildScript(config: ClashConfig, groupType: string, groups: JsonValue[]): string {
+/** 组装完整的覆写脚本文本；产物头部注释只保留版本号，其余说明以仓库文档为准。 */
+function buildScript(config: ClashConfig, groups: JsonValue[]): string {
 	const providers = reorderProviders(
 		asJsonValue<Record<string, JsonValue>>(config["rule-providers"] ?? {})
 	);
 	const rules = asJsonValue(config.rules ?? []);
-
-	const header = [
-		"/**",
-		" * 由 override-rules 的 convert.js 静态提取生成（Sub-Store / Mihomo 覆写脚本）。",
-		` * 提取参数：regex=${SCRIPT_ARGS.regex}, grouptype=${groupType}, ipv6=${SCRIPT_ARGS.ipv6}, full=${SCRIPT_ARGS.full},`,
-		` *          keepalive=${SCRIPT_ARGS.keepalive}, fakeip=${SCRIPT_ARGS.fakeip}, quic=${SCRIPT_ARGS.quic}, tun=${SCRIPT_ARGS.tun}, threshold=${SCRIPT_ARGS.threshold}`,
-		` * 地区组覆盖 data/countries.ts 声明的全部 ${Object.keys(countriesMeta).length} 个地区。`,
-		" * 节点筛选由内核按 countriesMeta 的正则在运行时完成，不依赖具体节点名。",
-		" * 生成命令：npm run extract",
-		" */",
-	].join("\n");
+	const { version } = JSON.parse(readFileSync(path.join(BASE_DIR, "package.json"), "utf-8")) as {
+		version: string;
+	};
 
 	return [
-		header,
+		"/**",
+		` * override-rules v${version}`,
+		" */",
 		"const main = (config) => {",
 		`  config["proxy-groups"] = ${formatValue(groups, 1)};`,
 		`  config["rule-providers"] = ${formatValue(providers, 1)};`,
@@ -316,7 +310,7 @@ export function main(): void {
 	const options = parseOptions(process.argv.slice(2));
 	const config = runConvert(loadInputConfig(options.input), options.groupType);
 	const orderedGroups = reorderGroups(asJsonValue<JsonValue[]>(config["proxy-groups"] ?? []));
-	const script = buildScript(config, options.groupType, orderedGroups);
+	const script = buildScript(config, orderedGroups);
 
 	const outFile = path.resolve(options.out);
 	writeFileSync(outFile, script, "utf-8");
